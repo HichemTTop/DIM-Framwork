@@ -1,0 +1,95 @@
+{
+  "n_raw_rows": 72134,
+  "n_after_dropna": 71351,
+  "label_counts_raw": {
+    "1": 36324,
+    "0": 35027
+  },
+  "label_audit": {
+    "n_reuters_dateline": 19607,
+    "label_counts_among_reuters": {
+      "0": 19607
+    },
+    "inferred_real_label": 0,
+    "inferred_fake_label": 1,
+    "purity": 1.0
+  },
+  "fake_label_used": 1,
+  "n_conflicting_label_records": 0,
+  "n_exact_duplicates_removed": 8252,
+  "n_near_duplicate_groups_gt1": 367,
+  "n_final": 63099,
+  "fake_share_final": 0.4487,
+  "splits": {
+    "0": {
+      "train": {
+        "n": 44104,
+        "fake_share": 0.4461
+      },
+      "val": {
+        "n": 6371,
+        "fake_share": 0.4447
+      },
+      "test": {
+        "n": 12624,
+        "fake_share": 0.4597
+      }
+    },
+    "1": {
+      "train": {
+        "n": 44104,
+        "fake_share": 0.4474
+      },
+      "val": {
+        "n": 6332,
+        "fake_share": 0.4547
+      },
+      "test": {
+        "n": 12663,
+        "fake_share": 0.4501
+      }
+    },
+    "2": {
+      "train": {
+        "n": 44200,
+        "fake_share": 0.4476
+      },
+      "val": {
+        "n": 6271,
+        "fake_share": 0.4519
+      },
+      "test": {
+        "n": 12628,
+        "fake_share": 0.451
+      }
+    },
+    "3": {
+      "train": {
+        "n": 44189,
+        "fake_share": 0.4468
+      },
+      "val": {
+        "n": 6295,
+        "fake_share": 0.4539
+      },
+      "test": {
+        "n": 12615,
+        "fake_share": 0.4526
+      }
+    },
+    "4": {
+      "train": {
+        "n": 44030,
+        "fake_share": 0.4469
+      },
+      "val": {
+        "n": 6362,
+        "fake_share": 0.4519
+      },
+      "test": {
+        "n": 12707,
+        "fake_share": 0.4534
+      }
+    }
+  }
+}
