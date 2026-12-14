@@ -1,0 +1,37 @@
+# Configuration for hisb_sim.py -- round-2 corrected version (Email directedness fixed).
+# Email-only re-run (round 2).
+# Every entry marked "AUTHOR:" must be checked against your original implementation.
+
+networks:
+  # FIX (round 2): this file is NOT SNAP email-Eu-core (that has 1,005 nodes / 25,571 arcs, directed).
+  # It has 1,159 nodes and 15,892 edges, every line with source < target and zero reciprocity,
+  # i.e. an UNDIRECTED edge list stored once per edge. Loaded as directed it becomes acyclic
+  # (information can only flow from lower to higher node ids). Two valid options:
+  #   (a) keep this file, load it as undirected, and cite its true source (AUTHOR: identify it);
+  #   (b) download SNAP email-Eu-core.txt (https://snap.stanford.edu/data/email-Eu-core.html) and keep directed: true.
+  - {name: Email,    path: data/networks/email-Eu-core.txt,     directed: false}
+
+model:
+  beta_range:  [0.2, 1.2]          # forgetting rate (original manuscript)
+  omega_range: [pi/12, pi]         # remembering frequency (original manuscript)
+  delta_range: [pi/24, pi/2]       # hesitation phase (original manuscript)
+  alpha_range: [0.0, 1.0]          # subjective judgement (original manuscript)
+  A_int: 1.0
+  n_seeds: 10                      # AUTHOR: number of initial spreaders |S_0| (missing in manuscript)
+  seed_state: random               # AUTHOR: initial opinion of seeds (manuscript: 'opinions initialised randomly')
+  init_rule: random                # AUTHOR: opinion of a newly informed node: random | message | support
+                                   # WARNING: seed_state=support with init_rule=message/support makes the
+                                   # opinion chain inert (n^- = 0 forever; Support absorbing). Remark 1.
+  refute: true                     # AUTHOR: Questioning/Denial nodes emit refuting messages (defines n^-)
+  T_max: 100                       # AUTHOR
+  eps: 1.0e-3                      # AUTHOR: termination threshold on R(t)
+  adeg_fill: degree                # AUTHOR: if fewer active nodes than budget, fill by global degree
+
+experiment:
+  T_det: [2, 4, 8, 16]
+  K: [0.05, 0.10, 0.15, 0.20]
+  policies: [RND, DEG, PR, BC, ADEG, MJBN]   # MJBN = highest subjective judgement alpha_v
+  a_grid: [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
+  runs: 100
+  traj_runs: 20                    # runs for which full trajectories are stored
+  bc_samples: 1000                 # betweenness sampled (Brandes) for large graphs; null = exact
