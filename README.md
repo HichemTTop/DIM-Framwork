@@ -1,6 +1,5 @@
-# Revision Package 1: experiment code
+# Experiment code
 
-This code implements the revised method in `tex/manuscript_revised_sections.tex` (Sections 3–5).
 `smoke_test.py` runs every component on synthetic data. Its outputs are **not** results for the paper.
 
 ## Requirements
@@ -86,13 +85,6 @@ soft rule to the hard concave envelope at equal collateral (Proposition 2 predic
 
 **containment/shift_robustness.csv**, **stability_tradeoff.csv**: outcomes under the score shift
 s' = σ(logit(s)+δ), with W1 distances. For each k: efficiency at δ = 0 and the largest |ΔC| per unit of W1.
-
-## What has been tested here, and what has not
-- `smoke_test_detectors.py` runs every detector step on a synthetic corpus: data integrity, the four classical models,
-  the CNN-LSTM, the BERT training loop (with a tiny randomly initialised BERT, offline), ensembles, merge, and evaluation.
-  The BERT loop was additionally checked to learn a separable synthetic task.
-- **Not tested here:** downloading the real `bert-base-uncased` (the Hugging Face Hub was not reachable)
-  and GPU mixed precision. Both use standard `transformers` / `torch.autocast` APIs. The first Colab run of seed 0 is the real test.
 
 ## Choices you must confirm (config.yaml, flags marked `AUTHOR`)
 n_seeds, seed_state, init_rule, refute, T_max, eps, adeg_fill.
